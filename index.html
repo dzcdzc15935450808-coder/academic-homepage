@@ -7,14 +7,15 @@
 <title>董哲诚 — 个人学术主页</title>
 <meta name="description" content="Personal academic homepage of Zhecheng Dong (董哲诚), Ph.D. student in Art History at the University of Barcelona." />
 <link rel="stylesheet" href="styles.css" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2317140f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6f1e8' font-family='Georgia'>D</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23141413'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23faf9f5' font-family='Georgia, serif'>D</text></svg>" />
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top" id="brand-name">Zhecheng Dong</a>
-    <nav class="nav" id="nav">
+
+    <nav class="nav" id="nav" aria-label="Primary">
       <a href="#about"></a>
       <a href="#news"></a>
       <a href="#publications"></a>
@@ -22,73 +23,153 @@
       <a href="#awards"></a>
       <a href="#contact"></a>
     </nav>
-    <div class="lang-switch" id="lang-switch"></div>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">◐</button>
-    <span class="lang-select-wrap">
-      <select class="lang-select" id="lang-select"></select>
-    </span>
+
+    <div class="topbar-controls">
+      <div class="lang-switch" id="lang-switch" role="group"></div>
+      <span class="lang-select-wrap">
+        <select class="lang-select" id="lang-select"></select>
+      </span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5v2M12 19.5v2M5 5l1.4 1.4M17.6 17.6L19 19M2.5 12h2M19.5 12h2M5 19l1.4-1.4M17.6 6.4L19 5"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.2 8.2 0 1 0 10.6 10.6Z"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="layout" id="top">
+<div class="page" id="top">
 
-  <!-- ===== Sidebar: the program-note colophon ===== -->
-  <aside class="sidebar">
-    <figure class="film-still">
-      <div class="still-frame"><img id="photo" src="photo.jpg" alt="Portrait of Zhecheng Dong" /></div>
-      <figcaption id="photo-caption"></figcaption>
-    </figure>
+  <!-- ===== Hero / About: unified 2-column Anthropic architectural spine ===== -->
+  <section class="hero" id="about">
+    <div class="container">
+      <div class="split-grid hero-grid">
+        <aside class="split-rail hero-rail" data-reveal>
+          <figure class="film-still">
+            <div class="still-frame">
+              <img id="photo" src="photo.jpg" alt="Portrait of Zhecheng Dong" width="600" height="800" fetchpriority="high" />
+            </div>
+            <figcaption id="photo-caption"></figcaption>
+          </figure>
+          <div class="emails" id="emails"></div>
+        </aside>
 
-    <h1 class="name" id="name"></h1>
-    <p class="role" id="role"></p>
-    <p class="affiliation" id="affiliation"></p>
+        <div class="split-body hero-main">
+          <div class="hero-header" data-reveal>
+            <h1 class="name" id="name"></h1>
+            <p class="role-line">
+              <span class="role" id="role"></span>
+              <span class="affiliation" id="affiliation"></span>
+            </p>
+          </div>
 
-    <div class="emails" id="emails"></div>
-    <div class="links" id="links"></div>
-    <div class="interests" id="interests"></div>
-  </aside>
+          <h2 class="sr-only" id="title-about"></h2>
+          <div class="bio-body" id="bio" data-reveal></div>
 
-  <!-- ===== Main ===== -->
-  <main class="main">
+          <div class="links" id="links" data-reveal></div>
+        </div>
+      </div>
 
-    <section class="section" id="about">
-      <h2 class="section-title" id="title-about"></h2>
-      <div id="bio"></div>
-    </section>
+      <!-- Research Interests: locked to the exact same 260px | 1fr grid spine -->
+      <div class="interests-band" id="interests" data-reveal></div>
+    </div>
+  </section>
 
+  <main id="main-content">
+
+    <!-- ===== News: cloned from anthropic.com/company open 1+2 column editorial grid (ZERO boxes, ZERO lines) ===== -->
     <section class="section" id="news">
-      <h2 class="section-title" id="title-news"></h2>
-      <ul class="news-list" id="news-list"></ul>
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-rail" data-reveal>
+            <h2 class="section-heading" id="title-news"></h2>
+          </div>
+          <div class="split-body">
+            <ul class="editorial-grid" id="news-list"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="publications">
-      <h2 class="section-title" id="title-publications"></h2>
-      <p class="section-sub" id="pub-note"></p>
-      <div id="pub-list"></div>
+    <!-- ===== Publications: cloned from anthropic.com/research sharp full-bleed obsidian showcase (ZERO inner box) ===== -->
+    <section class="section section--obsidian" id="publications">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-rail" data-reveal>
+            <h2 class="section-heading section-heading--light" id="title-publications"></h2>
+            <p class="section-sub" id="pub-note"></p>
+          </div>
+          <div class="split-body">
+            <div class="pub-list" id="pub-list"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- ===== Projects: open 1+2 column typographic spread directly on paper (ZERO boxes, ZERO lines) ===== -->
     <section class="section" id="projects">
-      <h2 class="section-title" id="title-projects"></h2>
-      <div id="project-list"></div>
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-rail" data-reveal>
+            <h2 class="section-heading" id="title-projects"></h2>
+          </div>
+          <div class="split-body">
+            <div class="editorial-grid" id="project-list"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="awards">
-      <h2 class="section-title" id="title-awards"></h2>
-      <ul class="simple-list" id="award-list"></ul>
+    <!-- ===== Awards: open 1+2 column typographic spread on subtle warm tonal band (ZERO boxes, ZERO lines) ===== -->
+    <section class="section section--warm" id="awards">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-rail" data-reveal>
+            <h2 class="section-heading" id="title-awards"></h2>
+          </div>
+          <div class="split-body">
+            <ul class="editorial-grid editorial-grid--three" id="award-list"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- ===== Teaching (auto-hidden when empty) ===== -->
     <section class="section" id="teaching">
-      <h2 class="section-title" id="title-teaching"></h2>
-      <ul class="simple-list" id="teaching-list"></ul>
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-rail" data-reveal>
+            <h2 class="section-heading" id="title-teaching"></h2>
+          </div>
+          <div class="split-body">
+            <ul class="editorial-grid" id="teaching-list"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="contact">
-      <h2 class="section-title" id="title-contact"></h2>
-      <div id="contact-block"></div>
-    </section>
-
-    <footer class="footer" id="footer"></footer>
   </main>
+
+  <!-- ===== Contact + Footer: cloned from anthropic.com solid obsidian footer ===== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="split-grid" data-reveal>
+        <div class="split-rail">
+          <div class="footer-wordmark" id="footer-wordmark">Zhecheng Dong</div>
+        </div>
+        <div class="split-body">
+          <h2 class="footer-heading" id="title-contact"></h2>
+          <div class="contact-block" id="contact-block"></div>
+        </div>
+      </div>
+      <div class="footer-bottom" id="footer"></div>
+    </div>
+  </footer>
+
 </div>
 
 <script src="data.js"></script>
